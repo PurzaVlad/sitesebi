@@ -309,6 +309,7 @@ function buildListing(property: RebsProperty, transaction: 'sale' | 'rent', snap
     status: property.availability === RESERVED ? 'reserved' : 'available',
     price,
     currency,
+    zeroCommission: (isSale ? property.zero_commission_sale : property.zero_commission_rent) === true,
     location,
     city: city || null,
     zone,

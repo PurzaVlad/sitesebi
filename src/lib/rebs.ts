@@ -110,6 +110,8 @@ export type RebsProperty = {
   total_energy_consumption: number | null
   for_sale: boolean
   for_rent: boolean
+  zero_commission_sale?: boolean
+  zero_commission_rent?: boolean
   price_sale: number | null
   price_rent: number | null
   currency_sale: number | null

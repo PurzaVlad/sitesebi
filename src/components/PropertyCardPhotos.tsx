@@ -29,10 +29,10 @@ export function PropertyCardPhotos({ images, title, priority }: {
       ))}
       <div role="group" aria-label={'Fotografii pentru ' + title}>
         <button className="property-card__photo-nav property-card__photo-nav--prev" type="button" onClick={() => step(-1)} aria-label="Fotografia anterioară">
-          <ChevronLeft size={20} />
+          <ChevronLeft size={24} />
         </button>
         <button className="property-card__photo-nav property-card__photo-nav--next" type="button" onClick={() => step(1)} aria-label="Fotografia următoare">
-          <ChevronRight size={20} />
+          <ChevronRight size={24} />
         </button>
       </div>
     </>

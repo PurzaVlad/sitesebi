@@ -14,6 +14,7 @@ export function PropertySummary({ property }: { property: Listing }) {
             <div className="property-summary__tags">
               <span>{property.transaction === 'sale' ? 'De vânzare' : 'De închiriat'}</span>
               <span>{typeLabels[property.propertyType]}</span>
+              {property.zeroCommission && <span>Comision 0%</span>}
               {property.status === 'reserved' && <span>Rezervată</span>}
             </div>
             <h1>{property.title}</h1>

@@ -11,6 +11,7 @@ type FilterValues = {
   pret?: string
   pretMin?: string
   sort?: string
+  comision?: string
 }
 
 type Option = { value: string; label: string; detail?: string }
@@ -114,12 +115,13 @@ export function SearchFilters({ variant, initial = {}, locations: available }: {
   const locations = available?.length
     ? [{ value: '', label: 'Timișoara + împrejurimi', detail: 'Toate zonele disponibile' }, ...available]
     : defaultLocations
-  const [transaction, setTransaction] = useState(initial.tranzactie || 'sale')
+  const [zeroCommissionOnly, setZeroCommissionOnly] = useState(initial.comision === '0')
+  const [transaction, setTransaction] = useState(initial.tranzactie || (initial.comision === '0' ? '' : 'sale'))
   const [type, setType] = useState(initial.tip || '')
   const [location, setLocation] = useState(initial.zona || '')
   const [budget, setBudget] = useState(validPrice(initial.pret))
   const [minimumBudget, setMinimumBudget] = useState(validPrice(initial.pretMin))
-  const hasFilters = Boolean(type || location || budget || minimumBudget || transaction !== 'sale')
+  const hasFilters = Boolean(type || location || budget || minimumBudget || zeroCommissionOnly || transaction !== 'sale')
 
   const changeTransaction = (value: string) => {
     if (value === transaction) return
@@ -129,6 +131,7 @@ export function SearchFilters({ variant, initial = {}, locations: available }: {
   }
 
   const reset = () => {
+    setZeroCommissionOnly(false)
     setTransaction('sale')
     setType('')
     setLocation('')
@@ -141,11 +144,13 @@ export function SearchFilters({ variant, initial = {}, locations: available }: {
       <div className="search-module__topline">
         <strong className="search-module__title">Căutare personalizată</strong>
         <div className="transaction-switch" aria-label="Tip tranzacție">
+          {zeroCommissionOnly && <button className={transaction === '' ? 'is-active' : ''} type="button" aria-pressed={transaction === ''} onClick={() => changeTransaction('')}>Toate</button>}
           <button className={transaction === 'sale' ? 'is-active' : ''} type="button" onClick={() => changeTransaction('sale')}>Cumpăr</button>
           <button className={transaction === 'rent' ? 'is-active' : ''} type="button" onClick={() => changeTransaction('rent')}>Închiriez</button>
           <input type="hidden" name="tranzactie" value={transaction} />
         </div>
       </div>
+      {zeroCommissionOnly && <input type="hidden" name="comision" value="0" />}
       {initial.sort && <input type="hidden" name="sort" value={initial.sort} />}
       <div className="search-module__fields">
         <CustomDropdown icon={Building2} label="Tipul spațiului" name="tip" options={propertyTypes} value={type} onChange={setType} />

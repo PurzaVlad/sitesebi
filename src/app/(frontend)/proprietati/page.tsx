@@ -10,7 +10,7 @@ import { getListings, getLocationOptions, getSettings, matchesLocation } from '@
 
 export const metadata = { title: 'Proprietăți' }
 
-type SearchParams = Promise<{ tranzactie?: string; tip?: string; zona?: string; pret?: string; pretMin?: string; sort?: string }>
+type SearchParams = Promise<{ tranzactie?: string; tip?: string; zona?: string; pret?: string; pretMin?: string; sort?: string; comision?: string }>
 
 export default async function PropertiesPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
@@ -19,9 +19,11 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
   const parsedMax = Number(params.pret)
   const maxPrice = params.pret && Number.isFinite(parsedMax) && parsedMax >= 0 ? parsedMax : Infinity
   const minPrice = Math.max(0, Number(params.pretMin) || 0)
-  const transaction = params.tranzactie || 'sale'
-  const filtered = listings.filter((property) =>
-    property.transaction === transaction &&
+  const zeroCommissionOnly = params.comision === '0'
+  const transaction = params.tranzactie || (zeroCommissionOnly ? '' : 'sale')
+  const catalog = zeroCommissionOnly ? listings.filter((property) => property.zeroCommission) : listings
+  const filtered = catalog.filter((property) =>
+    (!transaction || property.transaction === transaction) &&
     (!params.tip || property.propertyType === params.tip) &&
     (!zone || matchesLocation(property, zone)) &&
     property.price >= minPrice && property.price <= maxPrice,
@@ -34,13 +36,13 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
     <>
       <Header settings={settings} current={`/proprietati?tranzactie=${transaction}`} />
       <section className="page-hero page-hero--properties">
-        <div className="container"><span className="eyebrow">Portofoliu actual</span><h1>Proprietăți alese<br />cu discernământ.</h1><p>Explorează selecția, filtrează simplu și cere detaliile care contează.</p></div>
+        <div className="container"><span className="eyebrow">Portofoliu actual</span><h1>{zeroCommissionOnly ? 'Proprietăți cu comision 0%' : <>Proprietăți alese<br />cu discernământ.</>}</h1><p>Explorează selecția, filtrează simplu și cere detaliile care contează.</p></div>
       </section>
       <section className="listing-section">
         <div className="container">
-          <SearchFilters variant="catalog" initial={params} locations={getLocationOptions(listings)} />
-          <div className="listing-results"><p><strong>{filtered.length}</strong> {filtered.length === 1 ? 'proprietate găsită' : 'proprietăți găsite'} {transaction === 'rent' ? 'de închiriat' : 'de vânzare'}</p>{filtered.length > 1 && <SortSelect params={params} />}</div>
-          {filtered.length ? <div className="property-grid property-grid--catalog">{filtered.map((property) => <PropertyCard property={property} key={property.id} />)}</div> : <div className="empty-state"><Search size={30} /><h2>N-am găsit o potrivire exactă.</h2><p>Încearcă să elimini un filtru sau spune-ne direct ce cauți. Multe proprietăți ajung la noi înainte să fie publicate.</p><div className="empty-state__actions"><Link className="button button--outline" href={`/proprietati?tranzactie=${transaction}`}>Șterge filtrele</Link><Link className="button button--dark" href="/contact">Trimite-ne cerințele</Link></div></div>}
+          <SearchFilters variant="catalog" initial={params} locations={getLocationOptions(catalog)} />
+          <div className="listing-results"><p><strong>{filtered.length}</strong> {filtered.length === 1 ? 'proprietate găsită' : 'proprietăți găsite'} {transaction === 'rent' ? 'de închiriat' : transaction === 'sale' ? 'de vânzare' : ''}</p>{filtered.length > 1 && <SortSelect params={params} />}</div>
+          {filtered.length ? <div className="property-grid property-grid--catalog">{filtered.map((property) => <PropertyCard property={property} key={property.slug} />)}</div> : <div className="empty-state"><Search size={30} /><h2>{zeroCommissionOnly ? 'Nicio proprietate cu comision 0% pentru această căutare.' : 'N-am găsit o potrivire exactă.'}</h2><p>Încearcă să elimini un filtru sau spune-ne direct ce cauți. Multe proprietăți ajung la noi înainte să fie publicate.</p><div className="empty-state__actions"><Link className="button button--outline" href={`/proprietati?tranzactie=${transaction}`}>Șterge filtrele</Link><Link className="button button--dark" href="/contact">Trimite-ne cerințele</Link></div></div>}
         </div>
       </section>
       <Footer settings={settings} />

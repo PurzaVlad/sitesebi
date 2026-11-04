@@ -11,6 +11,7 @@ import { loadRebsListings } from './rebs-listings'
 
 export type Listing = Omit<Property, 'images' | 'agent' | 'currency'> & {
   currency?: 'EUR' | 'RON' | 'USD' | null
+  zeroCommission?: boolean
   /** Public reference shown on the page, e.g. CP3456893 from REBS. */
   reference: string
   /** Locality and, inside Timișoara, the neighbourhood; they feed the location filter. */

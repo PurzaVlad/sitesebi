@@ -16,8 +16,8 @@ export default async function TeamPage() {
       <Header settings={settings} current="/echipa" />
       <section className="page-hero page-hero--team">
         <div className="container team-hero-grid">
-          <div><span className="eyebrow">Oameni, nu agenți de vânzări</span><h1>De partea ta,<br />de la început.</h1></div>
-          <div><p>Suntem o echipă mică intenționat. Asta înseamnă atenție reală, răspunsuri rapide și un consultant care îți cunoaște povestea.</p></div>
+          <div><span className="eyebrow">Oameni, nu agenți de vânzări</span><h1>Nu plimbăm acte, închidem tranzacții.</h1></div>
+          <div><p>Suntem o echipă dinamică, orientată spre performanță și soluții rapide. Aici primești strategii de marketing moderne, reprezentare puternică în negocieri și un consultant care luptă pentru obiectivul tău.</p></div>
         </div>
       </section>
       <section className="section team-section">

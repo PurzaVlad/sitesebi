@@ -46,9 +46,12 @@ export default async function HomePage() {
           <p>Mai puține anunțuri, mai multă claritate. Verificăm informațiile și selectăm proprietăți pe care le-am recomanda cu încredere.</p>
         </div>
         <div className="container property-grid">
-          {visibleListings.map((property, index) => <PropertyCard property={property} priority={index === 0} browsePhotos key={property.id} />)}
+          {visibleListings.map((property, index) => <PropertyCard property={property} priority={index === 0} key={property.id} />)}
         </div>
-        <div className="container section-action"><Link className="button button--outline" href="/proprietati">Vezi toate proprietățile <ArrowRight size={18} /></Link></div>
+        <div className="container section-action section-action--properties">
+          <Link className="button button--outline" href="/proprietati">Vezi toate proprietățile <ArrowRight size={18} /></Link>
+          <Link className="button button--accent" href="/proprietati?comision=0">Proprietăți cu comision 0% <ArrowRight size={18} /></Link>
+        </div>
       </section>
 
 
