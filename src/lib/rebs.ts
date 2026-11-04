@@ -133,6 +133,11 @@ export type RebsProperty = {
   tags: string[]
 }
 
+export type RebsPropertyPublisher = {
+  publisher_id: string
+  fields: { field_name: string; value: boolean | number | string | null }[]
+}
+
 export type RebsImage = { id: number; url: string; order: number; is_sketch: boolean; public: boolean }
 
 export type RebsUser = {

@@ -7,6 +7,7 @@ import {
   type RebsImage,
   type RebsNamed,
   type RebsProperty,
+  type RebsPropertyPublisher,
   type RebsTagIndex,
   type RebsUser,
 } from './rebs'
@@ -57,17 +58,24 @@ export type RebsSnapshot = {
 // Raw CRM data, cached until the REBS webhook revalidates the tag (or 15 minutes pass, as a safety net).
 export const getRebsSnapshot = unstable_cache(async (): Promise<RebsSnapshot> => {
   const all = await rebsFetchAll<RebsProperty>('/api/properties/?ordering=-date_added')
-  const properties = all.filter((property) => property.availability === ACTIVE || property.availability === RESERVED)
+  const available = all.filter((property) => property.availability === ACTIVE || property.availability === RESERVED)
 
   const images: Record<number, string[]> = {}
-  await mapLimit(properties, 6, async (property) => {
+  const promoted = await mapLimit(available, 6, async (property) => {
+    const publishers = await rebsFetch<RebsPropertyPublisher[]>(`/api/properties/${property.id}/publishers/`)
+    const siteBuilder = publishers.find((publisher) => publisher.publisher_id === 'kairos')
+    const publishedOnSite = siteBuilder?.fields.some((field) => field.field_name === 'promote_kairos' && field.value === true)
+    if (!publishedOnSite) return null
+
     const list = await rebsFetch<RebsImage[]>(`/api/properties/${property.id}/images/`)
     images[property.id] = list
       .filter((image) => image.public)
       // Floor plans go after the photos.
       .sort((a, b) => Number(a.is_sketch) - Number(b.is_sketch) || a.order - b.order)
       .map((image) => image.url)
+    return property
   })
+  const properties = promoted.filter((property) => property !== null)
 
   const zones: Record<number, string> = {}
   const zoneIds = [...new Set(properties.map((property) => property.zone).filter((id): id is number => Boolean(id)))]
