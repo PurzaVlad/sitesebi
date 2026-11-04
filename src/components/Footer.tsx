@@ -37,7 +37,11 @@ export function Footer({ settings }: { settings: SiteSetting }) {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {agencyIdentity.legalName} · CUI {agencyIdentity.taxId} · Reg. Com. {agencyIdentity.registrationNumber}</span>
-        <div><Link href="/politica-confidentialitate">Confidențialitate</Link>{settings.instagram && <a href={settings.instagram} aria-label="Instagram"><Camera size={16} /></a>}</div>
+        <div>
+          <Link href="/politica-confidentialitate">Confidențialitate</Link>
+          <a href="https://anpc.ro/">ANPC</a>
+          {settings.instagram && <a href={settings.instagram} aria-label="Instagram"><Camera size={16} /></a>}
+        </div>
       </div>
     </footer>
   )
