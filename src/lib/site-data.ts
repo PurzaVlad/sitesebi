@@ -5,7 +5,7 @@ import { getPayload } from 'payload'
 import type { Media, Property, SiteSetting, TeamMember } from '@/payload-types'
 import { publishedOnly } from '@/collections/Properties'
 import config from '@/payload.config'
-import { adamProfile, agencyContact, sebastianProfile } from './agency'
+import { adamProfile, agencyContact, agencyIdentity, sebastianProfile } from './agency'
 import { rebsEnabled } from './rebs'
 import { loadRebsListings } from './rebs-listings'
 
@@ -33,10 +33,10 @@ const now = new Date().toISOString()
 
 export const defaultSettings: SiteSetting = {
   id: 0,
-  agencyName: 'LC Estate Partners',
+  agencyName: agencyIdentity.brand,
   city: 'Timișoara',
   ...agencyContact,
-  address: 'Str. Eugeniu de Savoya 12, Timișoara',
+  address: null,
   heroTitle: 'Locul potrivit se simte ca acasă.',
   heroSubtitle: 'Proprietăți atent selectate în Timișoara și împrejurimi, prezentate clar și fără presiune.',
 }
@@ -209,7 +209,12 @@ export const getSettings = unstable_cache(async () => {
   try {
     const payload = await getPayload({ config })
     const settings = await payload.findGlobal({ slug: 'site-settings' })
-    return { ...defaultSettings, ...settings }
+    return {
+      ...defaultSettings,
+      ...settings,
+      agencyName: settings.agencyName === 'LC Estate Partners' ? agencyIdentity.brand : settings.agencyName || defaultSettings.agencyName,
+      address: settings.address === 'Str. Eugeniu de Savoya 12, Timișoara' ? null : settings.address,
+    }
   } catch {
     return defaultSettings
   }

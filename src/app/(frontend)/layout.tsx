@@ -1,4 +1,6 @@
 import { DM_Sans } from 'next/font/google'
+
+import { agencyIdentity } from '@/lib/agency'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
@@ -11,9 +13,9 @@ export const viewport = { themeColor: '#0a1b2c' }
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  openGraph: { type: 'website', locale: 'ro_RO', siteName: 'LC Estate Partners', images: ['/images/hero-villa.webp'] },
+  openGraph: { type: 'website', locale: 'ro_RO', siteName: agencyIdentity.brand, images: ['/images/hero-villa.webp'] },
   description: 'Proprietăți atent selectate în Timișoara și împrejurimi. Consultanță imobiliară clară, de la prima vizionare până la chei.',
-  title: { default: 'LC Estate Partners — Imobiliare, fără zgomot', template: '%s — LC Estate Partners' },
+  title: { default: agencyIdentity.brand + ' — Imobiliare, fără zgomot', template: '%s — ' + agencyIdentity.brand },
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

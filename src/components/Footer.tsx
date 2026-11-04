@@ -1,6 +1,7 @@
 import { ArrowUpRight, Camera, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
 
+import { agencyIdentity } from '@/lib/agency'
 import type { SiteSetting } from '@/payload-types'
 import { Logo } from './Logo'
 
@@ -25,7 +26,8 @@ export function Footer({ settings }: { settings: SiteSetting }) {
           <a href={`tel:${(settings.phone || '').replace(/\s/g, '')}`}><Phone size={15} />{settings.phone}</a>
           {settings.whatsapp && <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle size={15} />WhatsApp</a>}
           <a href={`mailto:${settings.email}`}><Mail size={15} />{settings.email}</a>
-          <span><MapPin size={15} />{settings.address}</span>
+          {settings.address && <span><MapPin size={15} />{settings.address}</span>}
+          <span><MapPin size={15} />Sediu social · {agencyIdentity.registeredOffice}</span>
         </div>
         <div className="footer-cta">
           <h3>Ai o proprietate?</h3>
@@ -34,7 +36,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {settings.agencyName}. Toate drepturile rezervate.</span>
+        <span>© {new Date().getFullYear()} {agencyIdentity.legalName} · CUI {agencyIdentity.taxId} · Reg. Com. {agencyIdentity.registrationNumber}</span>
         <div><Link href="/politica-confidentialitate">Confidențialitate</Link>{settings.instagram && <a href={settings.instagram} aria-label="Instagram"><Camera size={16} /></a>}</div>
       </div>
     </footer>

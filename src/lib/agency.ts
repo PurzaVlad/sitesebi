@@ -1,3 +1,11 @@
+export const agencyIdentity = {
+  brand: 'LC Estate',
+  legalName: 'LC Estate Partners S.R.L.',
+  registrationNumber: 'J2026058997002',
+  taxId: '55741249',
+  registeredOffice: 'Str. Murelor nr. 3, camera 1, ap. 1, sat Chișoda, com. Giroc, jud. Timiș',
+}
+
 export const agencyContact = {
   phone: '+40 730 816 657',
   email: 'lc.estate.solution@gmail.com',

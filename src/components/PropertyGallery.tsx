@@ -4,17 +4,22 @@ import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
 import Image from 'next/image'
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 
+import { usePhotoCarousel } from './usePhotoCarousel'
+
 export function PropertyGallery({ images, title }: { images: string[]; title: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const touchStart = useRef<number | null>(null)
-  const [index, setIndex] = useState(0)
+  const [isOpen, setIsOpen] = useState(false)
   const count = images.length
+  const { index, visibleIndex, positions, markReady, goTo, step } = usePhotoCarousel(count)
+
+  if (!count) return null
 
   const open = (value: number) => {
-    setIndex(value)
+    goTo(value)
+    setIsOpen(true)
     dialog.current?.showModal()
   }
-  const step = (delta: number) => setIndex((current) => (current + delta + count) % count)
 
   const onKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     if (event.key === 'ArrowRight') step(1)
@@ -38,13 +43,25 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
         ))}
         {count > 1 && <button className="gallery-grid__all" type="button" onClick={() => open(0)}><Images size={17} /> Vezi toate cele {count} fotografii</button>}
       </div>
-      <dialog className="lightbox" ref={dialog} onKeyDown={onKeyDown} aria-label={`Galerie foto — ${title}`}>
+      <dialog className="lightbox" ref={dialog} onClose={() => setIsOpen(false)} onKeyDown={onKeyDown} aria-label={`Galerie foto — ${title}`}>
         <div className="lightbox__top">
-          <span>{index + 1} / {count}</span>
+          <span aria-live="polite">{visibleIndex + 1} / {count}</span>
           <button type="button" onClick={() => dialog.current?.close()} aria-label="Închide galeria"><X /></button>
         </div>
         <div className="lightbox__stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <Image src={images[index]} alt={`${title} — imagine ${index + 1}`} fill sizes="100vw" />
+          {positions.map((position) => (
+            <Image
+              key={position}
+              src={images[position]}
+              alt={position === visibleIndex ? title + ' — imagine ' + (position + 1) : ''}
+              fill
+              sizes="(max-width: 900px) 100vw, calc(100vw - 144px)"
+              loading="eager"
+              fetchPriority={isOpen && position === index ? 'auto' : 'low'}
+              className={position === visibleIndex ? undefined : 'photo-frame--buffered'}
+              onLoad={() => markReady(position)}
+            />
+          ))}
           {count > 1 && <>
             <button className="lightbox__nav lightbox__nav--prev" type="button" onClick={() => step(-1)} aria-label="Fotografia anterioară"><ChevronLeft /></button>
             <button className="lightbox__nav lightbox__nav--next" type="button" onClick={() => step(1)} aria-label="Fotografia următoare"><ChevronRight /></button>
@@ -52,7 +69,7 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
         </div>
         {count > 1 && <div className="lightbox__thumbs">
           {images.map((image, position) => (
-            <button className={position === index ? 'is-active' : ''} type="button" key={image} onClick={() => setIndex(position)} aria-label={`Fotografia ${position + 1}`} aria-current={position === index}>
+            <button className={position === visibleIndex ? 'is-active' : ''} type="button" key={image} onClick={() => goTo(position)} aria-label={`Fotografia ${position + 1}`} aria-current={position === visibleIndex}>
               <Image src={image} alt="" fill sizes="96px" />
             </button>
           ))}

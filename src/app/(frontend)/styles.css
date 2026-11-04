@@ -195,6 +195,26 @@ h3 { letter-spacing: -.01em; line-height: 1.3; }
 
 /* Property cards */
 .property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.photo-frame--buffered { opacity: 0; pointer-events: none; }
+.property-card__photo-nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.94);
+  color: var(--forest);
+}
+.property-card__photo-nav:hover { background: #fff; }
+.property-card__photo-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.property-card__photo-nav--prev { left: 10px; }
+.property-card__photo-nav--next { right: 10px; }
 .property-card__image img { object-fit: cover; transition: transform .55s; }
 .property-card:hover .property-card__image img { transform: scale(1.035); }
 .property-card__content { padding: 24px 24px 22px; }

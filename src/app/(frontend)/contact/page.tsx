@@ -2,6 +2,7 @@ import { CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from '
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { agencyIdentity } from '@/lib/agency'
 import { getSettings } from '@/lib/site-data'
 
 export const metadata = { title: 'Contact' }
@@ -25,14 +26,15 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             <div className="contact-details">
               <a href={`tel:${(settings.phone || '').replace(/\s/g, '')}`}><Phone /><span><small>Telefon</small><strong>{settings.phone}</strong></span></a>
               <a href={`mailto:${settings.email}`}><Mail /><span><small>E-mail</small><strong>{settings.email}</strong></span></a>
-              <div><MapPin /><span><small>Birou</small><strong>{settings.address}</strong></span></div>
+              {settings.address && <div><MapPin /><span><small>Birou</small><strong>{settings.address}</strong></span></div>}
+              <div><MapPin /><span><small>Sediu social</small><strong>{agencyIdentity.registeredOffice}</strong></span></div>
               <div><Clock3 /><span><small>Program</small><strong>Luni–Vineri, 09:00–18:00</strong></span></div>
             </div>
             <a className="whatsapp-link" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Preferi WhatsApp? Scrie-ne aici.</a>
           </div>
           <div className="contact-form-wrap">
             {params.trimis === 'da' ? (
-              <div className="form-success"><CheckCircle2 /><span className="eyebrow">Mesaj trimis</span><h2>Mulțumim. Revenim cât mai curând.</h2><p>Solicitarea ta este deja în panoul echipei. În timpul programului răspundem, de regulă, în aceeași zi.</p></div>
+              <div className="form-success"><CheckCircle2 /><span className="eyebrow">Mesaj trimis</span><h2>Mulțumim. Revenim cât mai curând.</h2><p>Solicitarea ta este deja în panoul echipei. Echipa te va contacta în legătură cu solicitarea.</p></div>
             ) : (
               <form className="contact-form" action="/api/contact" method="post">
                 <input type="hidden" name="source" value={isValuation ? 'valuation' : params.proprietate ? 'property' : 'contact'} />
@@ -43,7 +45,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
                 <label><span>{isValuation ? 'Detalii despre proprietate *' : 'Cum te putem ajuta? *'}</span><textarea name="message" required rows={6} defaultValue={prefilledMessage} placeholder={isValuation ? 'Tip proprietate, zonă, suprafață și orice detaliu relevant...' : 'Spune-ne pe scurt ce cauți sau ce vrei să vinzi...'} /></label>
                 <label className="checkbox-label"><input type="checkbox" required /><span>Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această solicitare.</span></label>
                 <button className="button button--accent" type="submit"><span>Trimite mesajul</span><Send size={17} /></button>
-                <small>Nu trimitem newslettere și nu împărtășim datele tale cu terți.</small>
+                <small>Folosim datele ca să răspundem solicitării tale.</small>
               </form>
             )}
           </div>

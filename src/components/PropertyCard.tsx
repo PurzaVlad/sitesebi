@@ -2,21 +2,31 @@ import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { PropertyCardPhotos } from '@/components/PropertyCardPhotos'
 import { formatPrice, formatPricePerArea, type Listing } from '@/lib/site-data'
 
-export function PropertyCard({ property, priority = false }: { property: Listing; priority?: boolean }) {
+export function PropertyCard({ property, priority = false, browsePhotos = false }: {
+  property: Listing
+  priority?: boolean
+  browsePhotos?: boolean
+}) {
   const pricePerArea = formatPricePerArea(property)
+  const photos = browsePhotos
+    ? [...new Set([property.cover, ...property.gallery.slice(1)])]
+    : []
 
   return (
     <article className="property-card">
       <div className="property-card__image">
-        <Image src={property.cover} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" priority={priority} />
+        {photos.length > 1
+          ? <PropertyCardPhotos images={photos} title={property.title} priority={priority} />
+          : <Image src={property.cover} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" priority={priority} />}
         <span className="property-card__type">{property.transaction === 'sale' ? 'De vânzare' : 'De închiriat'}</span>
         {property.status === 'reserved' && <span className="property-card__status">Rezervată</span>}
       </div>
       <div className="property-card__content">
         <div className="property-card__location"><MapPin size={14} /> {property.location}</div>
-        {/* The title link stretches over the whole card, so one tab stop opens the listing. */}
+        {/* The title link stretches over the card, below the photo controls. */}
         <h3><Link className="property-card__link" href={`/proprietati/${property.slug}`}>{property.title}</Link></h3>
         <div className="property-card__meta">
           {property.rooms && <span><BedDouble size={16} />{property.rooms} camere</span>}

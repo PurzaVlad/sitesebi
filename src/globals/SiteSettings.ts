@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { agencyContact } from '../lib/agency'
+import { agencyContact, agencyIdentity } from '../lib/agency'
 
 const isAdmin = ({ req }: { req: { user?: unknown } }) => Boolean(req.user)
 
@@ -12,7 +12,7 @@ export const SiteSettings: GlobalConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'agencyName', label: 'Numele agenției', type: 'text', defaultValue: 'LC Estate Partners' },
+        { name: 'agencyName', label: 'Numele agenției', type: 'text', defaultValue: agencyIdentity.brand },
         { name: 'city', label: 'Oraș', type: 'text', defaultValue: 'Timișoara' },
       ],
     },
@@ -23,7 +23,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'email', label: 'E-mail', type: 'email', defaultValue: agencyContact.email },
       ],
     },
-    { name: 'address', label: 'Adresă', type: 'text', defaultValue: 'Str. Eugeniu de Savoya 12, Timișoara' },
+    { name: 'address', label: 'Adresă birou (opțională)', type: 'text' },
     { name: 'whatsapp', label: 'Număr WhatsApp (format internațional)', type: 'text', defaultValue: agencyContact.whatsapp },
     { name: 'heroTitle', label: 'Titlu principal', type: 'text', defaultValue: 'Locul potrivit se simte ca acasă.' },
     {

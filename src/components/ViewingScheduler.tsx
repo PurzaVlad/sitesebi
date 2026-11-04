@@ -90,7 +90,7 @@ export function ViewingScheduler({
             <span><CalendarCheck /></span>
             <small>Vizionare programată</small>
             <h2>Ne vedem la proprietate.</h2>
-            <p>Am rezervat <strong>{selectedDate?.weekday}, {selectedDate?.day} {selectedDate?.month}</strong>, la <strong>{time}</strong>. Echipa LC Estate Partners te va contacta pentru confirmare.</p>
+            <p>Am rezervat <strong>{selectedDate?.weekday}, {selectedDate?.day} {selectedDate?.month}</strong>, la <strong>{time}</strong>. Echipa LC Estate te va contacta pentru confirmare.</p>
             <button className="button button--dark" type="button" onClick={() => dialog.current?.close()}>Am înțeles</button>
           </div>
         ) : (

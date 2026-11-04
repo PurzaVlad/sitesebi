@@ -2,6 +2,7 @@ import { ArrowRight, BadgeCheck, CheckCircle2, Handshake, Info, Landmark, Phone,
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { agencyIdentity } from '@/lib/agency'
 import { getSettings } from '@/lib/site-data'
 
 export const metadata = { title: 'Credit imobiliar' }
@@ -27,12 +28,12 @@ export default async function CreditPage({ searchParams }: { searchParams: Searc
               <div><BadgeCheck /><span><strong>Un singur punct de contact</strong><small>Ai claritate de la prima simulare până la dosar.</small></span></div>
               <div><ShieldCheck /><span><strong>Fără obligații</strong><small>Cererea inițială este gratuită și nu te angajează contractual.</small></span></div>
             </div>
-            <p className="credit-disclosure"><Info size={18} /><span>Consultanța financiară este oferită de partenerul nostru, ca serviciu separat de cel imobiliar. LC Estate Partners nu acordă credite; ofertele finale aparțin băncilor.</span></p>
+            <p className="credit-disclosure"><Info size={18} /><span>Consultanța financiară este oferită de partenerul nostru, ca serviciu separat de cel imobiliar. {agencyIdentity.brand} intermediază tranzacții imobiliare. Ofertele de credit vin de la bănci.</span></p>
             <a className="whatsapp-link" href={`tel:${(settings.phone || '').replace(/\s/g, '')}`}><Phone size={18} /> Preferi să discutăm direct? Sună-ne.</a>
           </div>
           <div className="contact-form-wrap">
             {params.trimis === 'da' ? (
-              <div className="form-success"><CheckCircle2 /><span className="eyebrow">Cerere înregistrată</span><h2>Mulțumim. Revenim cu o analiză.</h2><p>Cererea ta a ajuns la noi și la consultantul financiar partener. Te contactăm pentru confirmarea informațiilor și următorii pași.</p></div>
+              <div className="form-success"><CheckCircle2 /><span className="eyebrow">Cerere înregistrată</span><h2>Mulțumim. Revenim cu o analiză.</h2><p>Am înregistrat cererea ta. Te contactăm pentru confirmarea informațiilor și următorii pași.</p></div>
             ) : (
               <form className="contact-form" action="/api/credit" method="post">
                 <label className="hidden-field">Nu completa acest câmp<input name="website" tabIndex={-1} autoComplete="off" /></label>
