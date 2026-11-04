@@ -36,9 +36,11 @@ test.describe('Site public', () => {
     await page.goto('http://localhost:3000')
     await page.locator('.credit-slide').click()
     await expect(page).toHaveURL(/\/credit/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Creditul potrivit')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Hai să discutăm despre finanțare')
     await expect(page.locator('form')).toHaveAttribute('action', '/api/credit')
-    await expect(page.getByRole('button', { name: 'Solicită analiza' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Cere să fii contactat' })).toBeVisible()
+    await expect(page.locator('form input:not([type="radio"]):not([name="website"])')).toHaveCount(3)
+    await expect(page.getByRole('group', { name: 'Ce te interesează? (opțional)' })).toBeVisible()
   })
 
   test('deschide programarea automată a unei vizionări', async ({ page }) => {

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { creditTopics } from '../lib/credit'
 import { notifyTeam } from '../lib/notifications'
 import { crmStatusField } from './crmFields'
 
@@ -14,7 +15,7 @@ export const CreditRequests: CollectionConfig = {
     group: 'Relații clienți',
   },
   access: {
-    create: () => true,
+    create: isAdmin,
     read: isAdmin,
     update: isAdmin,
     delete: isAdmin,
@@ -23,14 +24,12 @@ export const CreditRequests: CollectionConfig = {
     afterChange: [
       async ({ doc, operation, req }) => {
         if (operation !== 'create') return
-        const settings = await req.payload.findGlobal({ slug: 'site-settings', req })
-        const purposes: Record<string, string> = { purchase: 'Credit ipotecar', refinance: 'Refinanțare', loan: 'Împrumut bancar', other: 'Alt scop' }
+        const topic = creditTopics.find((option) => option.value === doc.purpose)?.label
         await notifyTeam(req.payload, {
           subject: `Cerere nouă de credit: ${doc.name}`,
-          extraRecipients: [settings.creditPartnerEmail],
           rows: [
             ['Nume', doc.name], ['Telefon', doc.phone], ['E-mail', doc.email],
-            ['Tip', purposes[doc.purpose] || doc.purpose], ['Suma dorită (€)', doc.requestedAmount],
+            ['Tip', topic || doc.purpose], ['Suma dorită (€)', doc.requestedAmount],
             ['Avans (€)', doc.downPayment], ['Venit net lunar (lei)', doc.monthlyIncome],
             ['Sprijin notar', doc.notaryHelp ? 'Da' : 'Nu'], ['Detalii', doc.message],
           ],
@@ -47,12 +46,7 @@ export const CreditRequests: CollectionConfig = {
       label: 'Scopul creditului',
       type: 'select',
       required: true,
-      options: [
-        { label: 'Credit ipotecar', value: 'purchase' },
-        { label: 'Refinanțare', value: 'refinance' },
-        { label: 'Împrumut bancar', value: 'loan' },
-        { label: 'Alt scop', value: 'other' },
-      ],
+      options: creditTopics,
     },
     { name: 'requestedAmount', label: 'Suma dorită (€)', type: 'number', required: true, min: 1000 },
     { name: 'downPayment', label: 'Avans disponibil (€)', type: 'number', min: 0 },

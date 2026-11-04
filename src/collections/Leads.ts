@@ -19,7 +19,7 @@ export const Leads: CollectionConfig = {
     afterChange: [
       async ({ doc, operation, req }) => {
         if (operation !== 'create') return
-        const sources: Record<string, string> = { contact: 'Formular contact', property: 'Pagină proprietate', valuation: 'Evaluare' }
+        const sources: Record<string, string> = { contact: 'Formular contact', property: 'Pagină proprietate', valuation: 'Evaluare', credit: 'Contact pentru finanțare' }
         await notifyTeam(req.payload, {
           subject: `Solicitare nouă: ${doc.name}`,
           rows: [['Nume', doc.name], ['Telefon', doc.phone], ['E-mail', doc.email], ['Sursă', sources[doc.source] || doc.source], ['Mesaj', doc.message]],
@@ -42,6 +42,7 @@ export const Leads: CollectionConfig = {
         { label: 'Formular contact', value: 'contact' },
         { label: 'Pagină proprietate', value: 'property' },
         { label: 'Evaluare', value: 'valuation' },
+        { label: 'Contact pentru finanțare', value: 'credit' },
       ],
     },
     {

@@ -78,11 +78,11 @@ export default async function HomePage() {
           <div className="credit-slide__copy">
             <span className="eyebrow eyebrow--light">Credit imobiliar</span>
             <h2>Ai găsit locul.<br />Hai să clarificăm finanțarea.</h2>
-            <p>Lucrăm în echipă cu un consultant financiar partener pentru credit ipotecar, refinanțare și împrumuturi bancare.</p>
+            <p>Lasă-ne datele de contact și discutăm ce informații îți sunt utile pentru finanțarea locuinței.</p>
           </div>
           <div className="credit-slide__action">
             <span><BadgeCheck size={17} /> Cerere fără obligații</span>
-            <strong>Solicită o analiză <ArrowRight size={18} /></strong>
+            <strong>Cere să fii contactat <ArrowRight size={18} /></strong>
           </div>
         </Link>
       </section>

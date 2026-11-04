@@ -42,7 +42,7 @@ export const SiteSettings: GlobalConfig = {
     {
       type: 'collapsible',
       label: 'Parteneriat credit',
-      admin: { description: 'Consultantul financiar partener afișat pe pagina Credit. Cererile de credit îi sunt trimise și lui pe e-mail.' },
+      admin: { description: 'Date interne pentru parteneriat. Solicitările de contact despre finanțare sunt preluate de echipa agenției.' },
       fields: [
         {
           type: 'row',

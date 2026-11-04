@@ -262,7 +262,7 @@ export interface Lead {
   email?: string | null;
   message: string;
   property?: (number | null) | Property;
-  source?: ('contact' | 'property' | 'valuation') | null;
+  source?: ('contact' | 'property' | 'valuation' | 'credit') | null;
   status?: ('new' | 'contacted' | 'closed') | null;
   crmPropertyId?: number | null;
   /**

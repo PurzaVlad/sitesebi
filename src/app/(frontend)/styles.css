@@ -499,13 +499,7 @@ h3 { letter-spacing: -.01em; line-height: 1.3; }
 .form-success > svg { width: 56px; height: 56px; color: var(--accent); margin-bottom: 26px; }
 .form-success h2 { margin: 15px 0 12px; }
 .form-success p { color: var(--muted); }
-.credit-benefits { display: grid; gap: 22px; margin: 43px 0 35px; }
-.credit-benefits > div > svg { width: 42px; height: 42px; padding: 0; color: var(--accent-dark); }
-.credit-benefits strong, .credit-benefits small { display: block; }
-.credit-benefits small { max-width: 430px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .credit-purpose { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.contact-copy .credit-disclosure { display: flex; gap: 12px; align-items: flex-start; max-width: 520px; margin: -10px 0 30px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-control); background: #fff; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.credit-disclosure svg { flex: 0 0 auto; margin-top: 1px; color: var(--accent-dark); }
 .credit-purpose legend { grid-column: 1 / -1; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .contact-form .credit-purpose label { min-height: 48px; position: relative; border: 1px solid var(--line); border-radius: var(--radius-control); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, border-color .2s, box-shadow .2s; }
 .contact-form .credit-purpose label:hover { border-color: var(--accent); background: var(--hover-surface); }
@@ -513,7 +507,7 @@ h3 { letter-spacing: -.01em; line-height: 1.3; }
 .credit-purpose input { width: 1px; height: 1px; position: absolute; opacity: 0; }
 .credit-purpose label:has(input:focus-visible) { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 .contact-form .credit-purpose span { color: var(--ink); font-size: 12px; letter-spacing: 0; text-transform: none; }
-.contact-details svg, .credit-benefits > div > svg { width: 26px; height: 26px; }
+.contact-details svg { width: 26px; height: 26px; }
 .contact-details > a[href^="mailto:"] { grid-column: 1 / -1; }
 .contact-form-wrap { min-height: 600px; padding: 48px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); }
 .contact-form { display: grid; gap: 20px; }
@@ -530,8 +524,6 @@ h3 { letter-spacing: -.01em; line-height: 1.3; }
 .contact-details > * { display: flex; align-items: center; gap: 14px; }
 .contact-details strong { font-weight: 600; overflow-wrap: anywhere; font-size: 15px; }
 .contact-details > a:hover strong { color: var(--accent-dark); }
-.credit-benefits > div { display: grid; align-items: start; grid-template-columns: 26px 1fr; gap: 16px; }
-.credit-benefits strong { margin-bottom: 2px; font-family: var(--font-sans); font-size: 17px; font-weight: 600; margin-top: 2px; }
 .whatsapp-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
 .whatsapp-link:hover { border-color: var(--forest); }
 

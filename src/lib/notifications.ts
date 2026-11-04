@@ -7,19 +7,18 @@ function escape(text: string) {
 }
 
 // Forms must still succeed when e-mail fails: the request is already saved in the CMS.
-export async function notifyTeam(payload: Payload, { subject, rows, extraRecipients = [] }: {
+export async function notifyTeam(payload: Payload, { subject, rows }: {
   subject: string
   rows: [string, string | number | null | undefined][]
-  extraRecipients?: (string | null | undefined)[]
 }) {
   if (!emailEnabled) return
   try {
     const settings = await payload.findGlobal({ slug: 'site-settings' })
-    const to = [process.env.NOTIFY_EMAIL || settings.email, ...extraRecipients].filter((address): address is string => Boolean(address))
-    if (!to.length) return
+    const to = process.env.NOTIFY_EMAIL || settings.email
+    if (!to) return
     const filled = rows.filter(([, value]) => value !== undefined && value !== null && value !== '')
     await payload.sendEmail({
-      to: [...new Set(to)],
+      to,
       subject,
       text: filled.map(([label, value]) => `${label}: ${value}`).join('\n'),
       html: `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${filled

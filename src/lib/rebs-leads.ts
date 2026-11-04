@@ -111,8 +111,9 @@ export async function pushInquiryToRebs(input: Person & { message: string; sourc
   return createFollowUp(input, `${title} – ${input.name}`, lines([['Mesaj', input.message], ['Telefon', input.phone], ['E-mail', input.email]]))
 }
 
-export async function pushCreditToRebs(input: Person & { summary: string }) {
-  return createFollowUp(input, `Cerere credit imobiliar – ${input.name}`, input.summary)
+export async function pushCreditToRebs(input: Person & { topic?: string }) {
+  const details = lines([['Telefon', input.phone], ['E-mail', input.email], ['Interes', input.topic]])
+  return createFollowUp(input, `Contact pentru finanțare – ${input.name}`, details)
 }
 
 // Messages without a listing (sellers, credit, general questions) become a contact with a to-do for the team.

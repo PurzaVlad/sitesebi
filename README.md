@@ -103,7 +103,13 @@ npm run payload migrate:create # creează o migrare nouă
 
 ## Înainte de publicare
 
-Confirmă datele de contact, textele, statisticile, fotografiile echipei și modelul politicii de confidențialitate înainte de publicare. Notificările pe e-mail pentru solicitări, cereri de credit și vizionări se activează setând `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` și `SMTP_PASS` (pentru Gmail: `smtp.gmail.com`, `465`, adresa și o parolă de aplicație). Mesajele merg la e-mailul din Setări site (sau `NOTIFY_EMAIL`), iar cererile de credit și la e-mailul consultantului partener din Setări site → Parteneriat credit. Fără aceste variabile, solicitările sunt salvate în continuare în CMS.
+Confirmă datele de contact, textele, statisticile, fotografiile echipei și modelul politicii de confidențialitate înainte de publicare. Notificările pe e-mail pentru solicitări, inclusiv cele de contact despre finanțare, și vizionări se activează setând `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` și `SMTP_PASS` (pentru Gmail: `smtp.gmail.com`, `465`, adresa și o parolă de aplicație). Mesajele merg la e-mailul din Setări site (sau `NOTIFY_EMAIL`). Fără aceste variabile, solicitările sunt salvate în continuare în CMS. Solicitările noi de finanțare apar în CMS la **Solicitări → Contact pentru finanțare**. Înregistrările din formularul anterior rămân în **Cereri de credit**.
 
 Imaginea hero a fost generată special pentru acest proiect. Fotografiile lui Sebastian Hepes și Adam Mihai sunt furnizate de client. Celelalte fotografii demo ale proprietăților și echipei provin de pe Unsplash și trebuie înlocuite cu materialele reale ale agenției.
 # sitesebi
+
+## Revizuirea datelor din solicitări
+
+1. Când închizi o solicitare fără contract, înregistrează în evidența internă ID-ul din panoul site-ului, ID-urile relevante din REBS și data reală a închiderii. Calculează scadența la 90 de zile calendaristice de la închidere. Pentru cererile vechi, verifică istoricul dacă data închiderii lipsește.
+2. Lunar, verifică ce termene expiră înainte de următoarea revizuire. Programează eliminarea datelor până la scadență, în panoul site-ului, în REBS și în copiile de lucru din e-mail. Include solicitările de contact, evaluările, vizionările încheiate și cererile de finanțare.
+3. Înainte de eliminare, verifică dacă există un contract, o reclamație, o obligație legală sau un alt motiv documentat de păstrare. În REBS, un contact poate avea mai multe solicitări. Elimină datele aferente cererii închise și păstrează datele de contact care sunt încă necesare pentru alte solicitări.
