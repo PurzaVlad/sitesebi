@@ -555,7 +555,8 @@ h3 { letter-spacing: -.01em; line-height: 1.3; }
 .footer-cta p { margin: 0 0 6px; font-size: 14px; }
 .footer-cta a { color: var(--accent-light); font-weight: 700; }
 .footer-bottom { padding-top: 22px; border-top: 1px solid rgba(255,255,255,.11); display: flex; justify-content: space-between; font-size: 12px; }
-.footer-bottom > div { display: flex; gap: 20px; }
+.footer-bottom > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.footer-sal { display: block; width: 250px; height: 50px; object-fit: contain; object-position: left center; }
 .site-footer { padding: 75px 0 22px; color: rgba(255,255,255,.72); background: var(--forest-deep); }
 .footer-grid a { font-size: 14px; }
 .footer-grid span { font-size: 14px; }

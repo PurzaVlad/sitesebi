@@ -1,4 +1,5 @@
 import { ArrowUpRight, Camera, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { agencyIdentity } from '@/lib/agency'
@@ -40,6 +41,16 @@ export function Footer({ settings }: { settings: SiteSetting }) {
         <div>
           <Link href="/politica-confidentialitate">Confidențialitate</Link>
           <a href="https://anpc.ro/">ANPC</a>
+          <a href="https://reclamatiisal.anpc.ro/">
+            <Image
+              className="footer-sal"
+              src="/images/anpc-sal.png"
+              alt="ANPC — Soluționarea alternativă a litigiilor"
+              width={250}
+              height={50}
+              unoptimized
+            />
+          </a>
           {settings.instagram && <a href={settings.instagram} aria-label="Instagram"><Camera size={16} /></a>}
         </div>
       </div>
