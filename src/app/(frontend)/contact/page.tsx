@@ -41,19 +41,23 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
               <form key={defaultSource + ':' + (params.id || '')} className="contact-form" action="/api/contact" method="post">
                 {params.id && <input type="hidden" name="propertyId" value={params.id} />}
                 <label className="hidden-field">Nu completa acest câmp<input name="website" tabIndex={-1} autoComplete="off" /></label>
-                <label>
-                  <span>Cu ce te putem ajuta?</span>
-                  <select name="source" defaultValue={defaultSource}>
-                    <option value={questionSource}>{params.proprietate ? 'Întrebare despre această proprietate' : 'Întrebare'}</option>
-                    <option value="valuation">Evaluarea unei proprietăți</option>
-                  </select>
-                </label>
+                <fieldset className="credit-purpose">
+                  <legend>Ce te interesează? *</legend>
+                  <label>
+                    <input type="radio" name="source" value={questionSource} defaultChecked={defaultSource === questionSource} required />
+                    <span>{params.proprietate ? 'Întrebare despre anunț' : 'Întrebare'}</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="source" value="valuation" defaultChecked={defaultSource === 'valuation'} />
+                    <span>Evaluarea unei proprietăți</span>
+                  </label>
+                </fieldset>
                 <div className="form-row"><label><span>Nume și prenume *</span><input name="name" required autoComplete="name" placeholder="Cum te numești?" /></label><label><span>Telefon *</span><input name="phone" required type="tel" autoComplete="tel" placeholder="07xx xxx xxx" /></label></div>
                 <label><span>E-mail</span><input name="email" type="email" autoComplete="email" placeholder="nume@email.ro" /></label>
                 <label><span>Mesaj *</span><textarea name="message" required rows={6} defaultValue={prefilledMessage} placeholder="Scrie întrebarea ta sau câteva detalii despre proprietatea pe care vrei să o evaluăm." /></label>
                 <label className="checkbox-label"><input type="checkbox" required /><span>Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această solicitare.</span></label>
+                <small>Folosim datele de contact și mesajul ca să îți răspundem sau să discutăm evaluarea solicitată. <a className="form-privacy-link" href="/politica-confidentialitate" target="_blank" rel="noreferrer" aria-label="Politica de confidențialitate (se deschide într-o filă nouă)">Politica de confidențialitate</a></small>
                 <button className="button button--accent" type="submit"><span>Trimite mesajul</span><Send size={17} /></button>
-                <small>Folosim datele ca să răspundem solicitării tale.</small>
               </form>
             )}
           </div>

@@ -46,8 +46,8 @@ export default async function CreditPage({ searchParams }: { searchParams: Searc
                 <label><span>Alte detalii</span><textarea name="message" rows={4} placeholder="Spune-ne orice detaliu care ne ajută să înțelegem situația ta..." /></label>
                 <label className="checkbox-label"><input type="checkbox" name="notaryHelp" value="da" /><span>Vreau ajutor și cu actele și programarea la notar.</span></label>
                 <label className="checkbox-label"><input type="checkbox" required /><span>Sunt de acord ca datele mele să fie folosite și transmise consultantului financiar partener, pentru a fi contactat în legătură cu această cerere de credit.</span></label>
+                <small>Folosim datele de contact și informațiile financiare pentru cererea ta de credit. Consultantul financiar partener le poate primi pentru analiza solicitată. <a className="form-privacy-link" href="/politica-confidentialitate" target="_blank" rel="noreferrer" aria-label="Politica de confidențialitate (se deschide într-o filă nouă)">Politica de confidențialitate</a></small>
                 <button className="button button--accent" type="submit"><span>Solicită analiza</span><ArrowRight size={18} /></button>
-                <small>Datele sunt folosite doar pentru această solicitare. Nu trimitem comunicări comerciale fără acordul tău.</small>
               </form>
             )}
           </div>
