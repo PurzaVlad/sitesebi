@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const message = value(form, 'message')
   const rawSource = value(form, 'source')
   const source = rawSource === 'valuation' || rawSource === 'property' ? rawSource : 'contact'
-  const propertyId = Number(value(form, 'propertyId'))
+  const propertyId = source === 'valuation' ? 0 : Number(value(form, 'propertyId'))
 
   if (name.length < 2 || phone.length < 6 || message.length < 5) {
     return NextResponse.redirect(new URL('/contact?eroare=date', request.url), 303)

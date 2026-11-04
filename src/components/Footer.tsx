@@ -32,7 +32,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
         <div className="footer-cta">
           <h3>Ai o proprietate?</h3>
           <p>Primești o evaluare realistă și un plan clar de promovare.</p>
-          <Link href="/contact?tip=evaluare">Solicită o evaluare <ArrowUpRight size={17} /></Link>
+          <Link href="/contact?tip=evaluare#formular-contact">Solicită o evaluare <ArrowUpRight size={17} /></Link>
         </div>
       </div>
       <div className="container footer-bottom">

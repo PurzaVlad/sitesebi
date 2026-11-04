@@ -12,6 +12,8 @@ type SearchParams = Promise<{ tip?: string; proprietate?: string; id?: string; t
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
   const [settings, params] = await Promise.all([getSettings(), searchParams])
   const isValuation = params.tip === 'evaluare'
+  const questionSource = params.proprietate ? 'property' : 'contact'
+  const defaultSource = isValuation ? 'valuation' : questionSource
   const prefilledMessage = params.proprietate ? `Bună ziua, mă interesează proprietatea „${params.proprietate}”. Aș dori mai multe detalii.` : ''
 
   return (
@@ -32,17 +34,23 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             </div>
             <a className="whatsapp-link" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Preferi WhatsApp? Scrie-ne aici.</a>
           </div>
-          <div className="contact-form-wrap">
+          <div id="formular-contact" className="contact-form-wrap">
             {params.trimis === 'da' ? (
               <div className="form-success"><CheckCircle2 /><span className="eyebrow">Mesaj trimis</span><h2>Mulțumim. Revenim cât mai curând.</h2><p>Solicitarea ta este deja în panoul echipei. Echipa te va contacta în legătură cu solicitarea.</p></div>
             ) : (
-              <form className="contact-form" action="/api/contact" method="post">
-                <input type="hidden" name="source" value={isValuation ? 'valuation' : params.proprietate ? 'property' : 'contact'} />
+              <form key={defaultSource + ':' + (params.id || '')} className="contact-form" action="/api/contact" method="post">
                 {params.id && <input type="hidden" name="propertyId" value={params.id} />}
                 <label className="hidden-field">Nu completa acest câmp<input name="website" tabIndex={-1} autoComplete="off" /></label>
+                <label>
+                  <span>Cu ce te putem ajuta?</span>
+                  <select name="source" defaultValue={defaultSource}>
+                    <option value={questionSource}>{params.proprietate ? 'Întrebare despre această proprietate' : 'Întrebare'}</option>
+                    <option value="valuation">Evaluarea unei proprietăți</option>
+                  </select>
+                </label>
                 <div className="form-row"><label><span>Nume și prenume *</span><input name="name" required autoComplete="name" placeholder="Cum te numești?" /></label><label><span>Telefon *</span><input name="phone" required type="tel" autoComplete="tel" placeholder="07xx xxx xxx" /></label></div>
                 <label><span>E-mail</span><input name="email" type="email" autoComplete="email" placeholder="nume@email.ro" /></label>
-                <label><span>{isValuation ? 'Detalii despre proprietate *' : 'Cum te putem ajuta? *'}</span><textarea name="message" required rows={6} defaultValue={prefilledMessage} placeholder={isValuation ? 'Tip proprietate, zonă, suprafață și orice detaliu relevant...' : 'Spune-ne pe scurt ce cauți sau ce vrei să vinzi...'} /></label>
+                <label><span>Mesaj *</span><textarea name="message" required rows={6} defaultValue={prefilledMessage} placeholder="Scrie întrebarea ta sau câteva detalii despre proprietatea pe care vrei să o evaluăm." /></label>
                 <label className="checkbox-label"><input type="checkbox" required /><span>Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această solicitare.</span></label>
                 <button className="button button--accent" type="submit"><span>Trimite mesajul</span><Send size={17} /></button>
                 <small>Folosim datele ca să răspundem solicitării tale.</small>
