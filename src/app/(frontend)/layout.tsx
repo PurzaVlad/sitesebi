@@ -13,6 +13,7 @@ export const viewport = { themeColor: '#0a1b2c' }
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  icons: { icon: { url: '/favicon.png', type: 'image/png', sizes: '96x96' } },
   openGraph: { type: 'website', locale: 'ro_RO', siteName: agencyIdentity.brand, images: ['/images/hero-villa.webp'] },
   description: 'Proprietăți atent selectate în Timișoara și împrejurimi. Consultanță imobiliară clară, de la prima vizionare până la chei.',
   title: { default: agencyIdentity.brand + ' — Imobiliare, fără zgomot', template: '%s — ' + agencyIdentity.brand },
