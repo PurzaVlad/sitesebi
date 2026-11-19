@@ -6,7 +6,15 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { PropertyCard } from '@/components/PropertyCard'
 import { SearchFilters } from '@/components/SearchFilters'
+import { agencyIdentity } from '@/lib/agency'
 import { getListings, getLocationOptions, getSettings } from '@/lib/site-data'
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: agencyIdentity.siteName,
+  url: 'https://www.lcestatepartners.ro/',
+}
 
 export default async function HomePage() {
   const [settings, listings] = await Promise.all([getSettings(), getListings()])
@@ -15,6 +23,10 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c') }}
+      />
       <section className="hero">
         <Image className="hero__image" src="/images/hero-villa.webp" alt="Vilă contemporană într-o zonă verde" fill priority sizes="100vw" />
         <div className="hero__shade" />

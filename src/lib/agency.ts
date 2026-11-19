@@ -1,5 +1,6 @@
 export const agencyIdentity = {
   brand: 'LC Estate',
+  siteName: 'LC Estate Partners',
   legalName: 'LC Estate Partners S.R.L.',
   registrationNumber: 'J2026058997002',
   taxId: '55741249',

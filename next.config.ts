@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   images: {
     // Team portraits use a higher quality to stay sharp on retina screens.
     qualities: [75, 90],
+    // Vercel Hobby includes 5,000 image transformations a month. Fewer widths
+    // and a long cache keep CRM listing photos well under that limit.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [96, 256],
+    minimumCacheTTL: 2678400, // 31 days
     // Listing photos are served by the REBS CRM.
     remotePatterns: [
       { protocol: 'https', hostname: 'media.crmrebs.com', pathname: '/**' },
