@@ -8,10 +8,13 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   images: {
+    // Temporary quota workaround: serve originals until the Hobby allowance
+    // recovers. Remove this flag to restore the optimized configuration below.
+    unoptimized: true,
     // Team portraits use a higher quality to stay sharp on retina screens.
     qualities: [75, 90],
     // Vercel Hobby includes 5,000 image transformations a month. Fewer widths
-    // and a long cache keep CRM listing photos well under that limit.
+    // and a long cache reduce usage when optimization is enabled again.
     deviceSizes: [640, 1080, 1920],
     imageSizes: [96, 256],
     minimumCacheTTL: 2678400, // 31 days
